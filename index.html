@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Decor Suggestion</title>
+</head>
+<body>
+    <h1>Scan Your Room</h1>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" capture="camera">
+        <button type="submit">Upload</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async function(e){
+            e.preventDefault();
+            let formData = new FormData(this);
+            let res = await fetch("/upload", { method: "POST", body: formData });
+            let data = await res.json();
+            document.getElementById("result").innerHTML = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
